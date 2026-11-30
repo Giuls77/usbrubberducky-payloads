@@ -3,6 +3,11 @@
 **Basato su:** `viral-ideas-instagram.md` e `viral-ideas.md`
 **Periodo:** martedì 1 – mercoledì 30 dicembre 2026 · orari in ora italiana
 
+> **⚠️ Aggiornamento (30/11):** il sito promette già 3 appuntamenti fissi: **08:00 il range, 13:00 la risposta, 18:00 la pillola**, con la regola *"solo fatti, nessun segnale"*. Quindi:
+> - **Orari:** usa questi tre invece del test 13:00/19:00 descritto più sotto.
+> - **Serie quotidiana:** mostra cosa ha fatto il prezzo rispetto alle regole della strategia, non i tuoi trade personali.
+> - **Reel di vendita:** i 10 reel di `reel-che-vendono.md` vanno nello slot delle 18:00 e il sabato.
+
 ---
 
 ## Le regole del mese
