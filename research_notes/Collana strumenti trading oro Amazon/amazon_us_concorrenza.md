@@ -209,7 +209,7 @@ Complaints (journals):
 - Not practical: a Spanish-language review titled "Prescindible" calls it not very practical — [Amazon B09JBRPB6P](https://www.amazon.com/dp/B09JBRPB6P)
 - Mismatch with the method a trader is being taught: "this one is different than how I am being taught to record"; the same buyer photocopied the first pages to practise before writing in the book — [Amazon B0D937Z7V8](https://www.amazon.com/dp/B0D937Z7V8)
 - Cover smudging: "your hands need to be completely clean and dry if not the [book] will have smudges and stains all over it" — [Amazon B086FS5CR6](https://www.amazon.com/dp/B086FS5CR6)
-- Star distributions for the leading journals show 1-star shares of 1% to 5% and 5-star shares of 63% to 83% — review distributions on [Amazon B0BW384NJF](https://www.amazon.com/dp/B0BW384NJF), [Amazon B09JBRPB6P](https://www.amazon.com/dp/B09JBRPB6P), [Amazon B086FS5CR6](https://www.amazon.com/dp/B086FS5CR6), [Amazon 0692540105](https://www.amazon.com/dp/0692540105)
+- Star distributions for the leading journals show 1-star shares of 2% to 5% and 5-star shares of 63% to 75% — review distributions on [Amazon B0BW384NJF](https://www.amazon.com/dp/B0BW384NJF), [Amazon B09JBRPB6P](https://www.amazon.com/dp/B09JBRPB6P), [Amazon B086FS5CR6](https://www.amazon.com/dp/B086FS5CR6), [Amazon 0692540105](https://www.amazon.com/dp/0692540105)
 
 Complaints (gold books):
 - Too short and misleadingly titled: "This is not a complete step by step guide - there are only 29 pages to this 'book'"; "very basic"; promised freebies unavailable — [Amazon B00KQ5P8PQ](https://www.amazon.com/dp/B00KQ5P8PQ)
