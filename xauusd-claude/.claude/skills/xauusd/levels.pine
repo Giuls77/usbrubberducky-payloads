@@ -1,0 +1,103 @@
+//@version=6
+indicator("XAUUSD SMC Levels", overlay = true)
+
+// Da eseguire sul timeframe 5m. Tutti i valori sono numeri da leggere, non disegni.
+wmaLen = input.int(60, "WMA length")
+
+// --- WMA 60 su M5 / M30 / H1 (i valori HTF sono live: barra in formazione) ---
+wmaM5  = ta.wma(close, wmaLen)
+wmaM30 = request.security(syminfo.tickerid, "30", ta.wma(close, wmaLen))
+wmaH1  = request.security(syminfo.tickerid, "60", ta.wma(close, wmaLen))
+// Pendenza: variazione sulle ultime 5 barre di ciascun timeframe
+slopeM5  = wmaM5 - wmaM5[5]
+slopeM30 = request.security(syminfo.tickerid, "30", ta.wma(close, wmaLen) - ta.wma(close, wmaLen)[5])
+slopeH1  = request.security(syminfo.tickerid, "60", ta.wma(close, wmaLen) - ta.wma(close, wmaLen)[5])
+
+// --- Massimi / minimi di sessione (ultima occorrenza: in corso se attiva, definitiva se chiusa) ---
+sess(string s, string tz) =>
+    bool inS = not na(time(timeframe.period, s, tz))
+    var float hi = na
+    var float lo = na
+    if inS and not inS[1]
+        hi := high
+        lo := low
+    else if inS
+        hi := math.max(hi, high)
+        lo := math.min(lo, low)
+    [hi, lo, inS ? 1 : 0]
+
+[asiaHi, asiaLo, asiaOn] = sess("0000-0800", "Europe/London")
+[lonHi,  lonLo,  lonOn]  = sess("0800-1300", "Europe/London")
+[nyHi,   nyLo,   nyOn]   = sess("0800-1700", "America/New_York")
+
+// --- Livelli chiave ---
+[pdh, pdl, pdc] = request.security(syminfo.tickerid, "D", [high[1], low[1], close[1]], lookahead = barmerge.lookahead_on)
+dOpen = request.security(syminfo.tickerid, "D", open, lookahead = barmerge.lookahead_on)
+[pwh, pwl] = request.security(syminfo.tickerid, "W", [high[1], low[1]], lookahead = barmerge.lookahead_on)
+wOpen = request.security(syminfo.tickerid, "W", open, lookahead = barmerge.lookahead_on)
+
+var float dHi = na
+var float dLo = na
+if timeframe.change("D")
+    dHi := high
+    dLo := low
+else
+    dHi := math.max(dHi, high)
+    dLo := math.min(dLo, low)
+
+// --- Struttura swing (pivot confermati, 3 barre a sinistra e 3 a destra) ---
+swings(int l, int r) =>
+    ph = ta.pivothigh(high, l, r)
+    pl = ta.pivotlow(low, l, r)
+    sh1 = ta.valuewhen(not na(ph), ph, 0)
+    sh2 = ta.valuewhen(not na(ph), ph, 1)
+    sl1 = ta.valuewhen(not na(pl), pl, 0)
+    sl2 = ta.valuewhen(not na(pl), pl, 1)
+    [sh1, sh2, sl1, sl2]
+
+[h1Sh1, h1Sh2, h1Sl1, h1Sl2]     = request.security(syminfo.tickerid, "60", swings(3, 3))
+[m30Sh1, m30Sh2, m30Sl1, m30Sl2] = request.security(syminfo.tickerid, "30", swings(3, 3))
+[m5Sh1, m5Sh2, m5Sl1, m5Sl2]     = swings(3, 3)
+
+atrM5 = ta.atr(14)
+atrH1 = request.security(syminfo.tickerid, "60", ta.atr(14))
+
+plot(close, "close")
+plot(wmaM5, "wma60_m5")
+plot(wmaM30, "wma60_m30")
+plot(wmaH1, "wma60_h1")
+plot(slopeM5, "wma60_slope_m5")
+plot(slopeM30, "wma60_slope_m30")
+plot(slopeH1, "wma60_slope_h1")
+plot(asiaHi, "asia_high")
+plot(asiaLo, "asia_low")
+plot(asiaOn, "asia_active")
+plot(lonHi, "london_high")
+plot(lonLo, "london_low")
+plot(lonOn, "london_active")
+plot(nyHi, "ny_high")
+plot(nyLo, "ny_low")
+plot(nyOn, "ny_active")
+plot(pdh, "prev_day_high")
+plot(pdl, "prev_day_low")
+plot(pdc, "prev_day_close")
+plot(dOpen, "day_open")
+plot(dHi, "day_high")
+plot(dLo, "day_low")
+plot(pwh, "prev_week_high")
+plot(pwl, "prev_week_low")
+plot(wOpen, "week_open")
+plot(h1Sh1, "h1_swing_high_last")
+plot(h1Sh2, "h1_swing_high_prev")
+plot(h1Sl1, "h1_swing_low_last")
+plot(h1Sl2, "h1_swing_low_prev")
+plot(m30Sh1, "m30_swing_high_last")
+plot(m30Sh2, "m30_swing_high_prev")
+plot(m30Sl1, "m30_swing_low_last")
+plot(m30Sl2, "m30_swing_low_prev")
+plot(m5Sh1, "m5_swing_high_last")
+plot(m5Sh2, "m5_swing_high_prev")
+plot(m5Sl1, "m5_swing_low_last")
+plot(m5Sl2, "m5_swing_low_prev")
+plot(atrM5, "atr14_m5")
+plot(atrH1, "atr14_h1")
