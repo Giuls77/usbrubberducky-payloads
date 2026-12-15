@@ -53,6 +53,10 @@ Se uno `script_id` non viene trovato, cercalo per nome con `search-pine-scripts`
 
 **WMA 60 Conf** — guarda le ultime 12 barre:
 - `WMA`, `Zona superiore`, `Zona inferiore`, `Distanza % dalla WMA`
+- zona di prossimità (0.03% dalla WMA, la stessa che manda la notifica all'utente), valore 1 quando vero:
+  `Prezzo dentro la zona (ogni candela)`, `Prezzo tocca la WMA`,
+  `Avvicinamento alla WMA da sotto`, `Avvicinamento alla WMA da sopra`
+- riporta sempre, per ogni timeframe, se il prezzo è DENTRO la zona, da che lato ci è arrivato e da quante barre
 - segnali (valore 1 sulla barra in cui scattano): `Breakout rialzista/ribassista` (BO),
   `Retest rialzista/ribassista` (RT), `Rigetto rialzista/ribassista` (RJ)
 - riporta tipo, direzione e ora di ogni segnale recente; quelli sulle ultime 3 barre chiuse sono "freschi"
@@ -114,6 +118,9 @@ Tolleranza di "tocco" di un livello: `0.5 × atr14_m5`.
 
 1. Bias H1 e M30 concordi.
 2. Il prezzo ritraccia sulla WMA 60 di M30 o H1 (o di M5 se le tre WMA sono allineate nell'ordine del trend).
+   "Sulla WMA" significa dentro la zona di prossimità di WMA 60 Conf (`Prezzo dentro la zona` = 1 o `Prezzo tocca la WMA` = 1
+   su quel timeframe): per questo setup la zona dell'indicatore sostituisce la tolleranza generica in ATR.
+   Finché il prezzo è in zona ma senza RJ/RT, lo stato è "IN FORMAZIONE".
 3. Innesco: segnale `Rigetto` (RJ) o `Retest` (RT) di WMA 60 Conf su M5 nella direzione del trend,
    oppure candela M5 chiusa con ombra che tocca la WMA e chiusura dal lato del trend.
 4. Conferma: `structure_dir` di M5 nella direzione del trend (BOS o CHoCH a favore entro 3 barre).
@@ -171,6 +178,7 @@ XAUUSD — <data> <ora italiana> — prezzo <close> — sessione <Asia/Londra/Ne
 BIAS: H1 <rialzista/ribassista/neutro> | M30 <...> | operativo: <solo long / solo short / solo sweep>
 STRUTTURA: H1 <dir, ultimo BOS/CHoCH a prezzo> | M30 <...> | M5 <...>
 WMA 60: H1 <prezzo> (<pendenza>) | M30 <prezzo> (<pendenza>) | M5 <prezzo> (<pendenza>)
+ZONA WMA 60: H1 <dentro/fuori, distanza %> | M30 <...> | M5 <...>
 SEGNALI WMA 60: <BO/RT/RJ recenti con timeframe e ora, oppure "nessuno">
 MOMENTUM: HARSI H1 <colore, valore> | M30 <...> | M5 <...> — PSAR M5 <sopra/sotto zero, segnali>
 DXY: <prezzo> <sopra/sotto> WMA 60 H1 (<pendenza>) → <favorevole / contrario / neutro> per <long/short>
