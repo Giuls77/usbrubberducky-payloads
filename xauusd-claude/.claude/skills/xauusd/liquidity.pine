@@ -1,0 +1,123 @@
+//@version=6
+indicator("XAUUSD Liquidity & Structure", overlay = true)
+
+// Va eseguito su 5m, 30m e 1h. Restituisce numeri, non disegni.
+// Parte 1: zone EQH/EQL con la stessa logica e gli stessi parametri di "EQH/EQL Liquidity Zones + Alerts".
+// Parte 2: struttura (BOS / CHoCH) su pivot di lunghezza 3, come il "Pivot Length" di Volumetric Order Flow Structure.
+leftLen   = input.int(10, "EQ Pivot Left Length")
+rightLen  = input.int(2, "EQ Pivot Right Length")
+thr       = input.float(0.03, "Equality Threshold (%)")
+maxZones  = input.int(60, "Max Active Zones")
+structLen = input.int(3, "Structure Pivot Length")
+
+// ---------------- EQH / EQL ----------------
+var array<float> eqh    = array.new<float>()
+var array<float> eql    = array.new<float>()
+var array<float> hiHist = array.new<float>()
+var array<float> loHist = array.new<float>()
+var float eqhSweptLevel = na
+var int   eqhSweptBar   = na
+var float eqlSweptLevel = na
+var int   eqlSweptBar   = na
+
+// Sweep delle zone attive (le zone create su questa barra si controllano dalla prossima)
+if eqh.size() > 0
+    for i = eqh.size() - 1 to 0
+        if high > eqh.get(i)
+            eqhSweptLevel := eqh.get(i)
+            eqhSweptBar := bar_index
+            eqh.remove(i)
+if eql.size() > 0
+    for i = eql.size() - 1 to 0
+        if low < eql.get(i)
+            eqlSweptLevel := eql.get(i)
+            eqlSweptBar := bar_index
+            eql.remove(i)
+
+float pH = ta.pivothigh(leftLen, rightLen)
+float pL = ta.pivotlow(leftLen, rightLen)
+
+if not na(pH)
+    if hiHist.size() > 0
+        for i = 0 to hiHist.size() - 1
+            float prev = hiHist.get(i)
+            if math.abs(pH - prev) / prev * 100 <= thr
+                eqh.push(math.max(pH, prev))
+                break
+    hiHist.unshift(pH)
+    if hiHist.size() > 50
+        hiHist.pop()
+
+if not na(pL)
+    if loHist.size() > 0
+        for i = 0 to loHist.size() - 1
+            float prev = loHist.get(i)
+            if math.abs(pL - prev) / prev * 100 <= thr
+                eql.push(math.min(pL, prev))
+                break
+    loHist.unshift(pL)
+    if loHist.size() > 50
+        loHist.pop()
+
+while eqh.size() > maxZones
+    eqh.shift()
+while eql.size() > maxZones
+    eql.shift()
+
+nth(array<float> a, int n, bool asc) =>
+    float r = na
+    if a.size() > n
+        array<float> c = a.copy()
+        c.sort(asc ? order.ascending : order.descending)
+        r := c.get(n)
+    r
+
+// ---------------- Struttura ----------------
+float sh = ta.pivothigh(structLen, structLen)
+float sl = ta.pivotlow(structLen, structLen)
+var float lastSH   = na
+var float lastSL   = na
+var bool  shBroken = true
+var bool  slBroken = true
+var int   dir      = 0
+var int   brkType  = 0
+var int   brkBar   = na
+var float brkLevel = na
+
+if not na(sh)
+    lastSH := sh
+    shBroken := false
+if not na(sl)
+    lastSL := sl
+    slBroken := false
+
+if not shBroken and close > lastSH
+    brkType := dir == 1 ? 1 : 2
+    dir := 1
+    shBroken := true
+    brkBar := bar_index
+    brkLevel := lastSH
+if not slBroken and close < lastSL
+    brkType := dir == -1 ? 1 : 2
+    dir := -1
+    slBroken := true
+    brkBar := bar_index
+    brkLevel := lastSL
+
+plot(close, "close")
+plot(nth(eqh, 0, true), "eqh_nearest")
+plot(nth(eqh, 1, true), "eqh_second")
+plot(eqh.size(), "eqh_active_count")
+plot(nth(eql, 0, false), "eql_nearest")
+plot(nth(eql, 1, false), "eql_second")
+plot(eql.size(), "eql_active_count")
+plot(eqhSweptLevel, "eqh_last_swept_level")
+plot(bar_index - eqhSweptBar, "eqh_bars_since_sweep")
+plot(eqlSweptLevel, "eql_last_swept_level")
+plot(bar_index - eqlSweptBar, "eql_bars_since_sweep")
+plot(dir, "structure_dir")
+plot(brkType, "last_break_type")
+plot(brkLevel, "last_break_level")
+plot(bar_index - brkBar, "bars_since_break")
+plot(shBroken ? na : lastSH, "swing_high_unbroken")
+plot(slBroken ? na : lastSL, "swing_low_unbroken")

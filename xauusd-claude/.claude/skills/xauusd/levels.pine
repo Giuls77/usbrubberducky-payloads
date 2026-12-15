@@ -62,6 +62,14 @@ swings(int l, int r) =>
 atrM5 = ta.atr(14)
 atrH1 = request.security(syminfo.tickerid, "60", ta.atr(14))
 
+// --- DXY su H1 (contesto: di norma l'oro si muove in senso opposto al dollaro) ---
+[dxyClose, dxyEma200, dxyWma60] = request.security("TVC:DXY", "60", [close, ta.ema(close, 200), ta.wma(close, 60)])
+dxySlope = request.security("TVC:DXY", "60", ta.wma(close, 60) - ta.wma(close, 60)[5])
+
+plot(dxyClose, "dxy_close")
+plot(dxyEma200, "dxy_ema200_h1")
+plot(dxyWma60, "dxy_wma60_h1")
+plot(dxySlope, "dxy_wma60_slope_h1")
 plot(close, "close")
 plot(wmaM5, "wma60_m5")
 plot(wmaM30, "wma60_m30")

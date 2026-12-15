@@ -23,4 +23,13 @@ Questa cartella serve solo per l'analisi di XAUUSD (oro spot) con TradingView e 
 - R:R minimo: 1:1.5
 - Massimo trade al giorno: 3; stop alla giornata dopo 2 perdite consecutive
 - Sessioni in cui opero: Londra e New York
-- Feed TradingView: OANDA:XAUUSD
+- Feed TradingView: BLACKBULL:XAUUSD
+
+## I miei indicatori su TradingView
+
+- WMA 60 - Prossimità + Conferme (segnali BO / RT / RJ) su H1, M30 e M5
+- EQH/EQL Liquidity Zones + Alerts
+- LuxAlgo - Volumetric Order Flow Structure (non leggibile da Claude: i blocchi li indico io o mando uno screenshot)
+- HARSI su H1, M30 e M5
+- AlgoAlpha PSAR Oscillator su M5
+- DXY su H1 con EMA 200 e WMA 60, come contesto
