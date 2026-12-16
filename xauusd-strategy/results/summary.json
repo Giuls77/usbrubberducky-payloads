@@ -1,0 +1,142 @@
+{
+  "data": "data/XAUUSD_M5",
+  "split": "2023-01-16",
+  "strategies": {
+    "asia_breakout": {
+      "params": {
+        "sl_atr": 3.0,
+        "rr": 3.0,
+        "range_min": 0.0,
+        "range_max": 12.0
+      },
+      "in_sample": {
+        "trades": 2223,
+        "profit_factor": 0.942,
+        "sharpe": -0.309,
+        "max_dd": 66.137,
+        "ret_pct": -58.59,
+        "cagr": -9.297,
+        "win_rate": 36.437,
+        "avg_trade_usd": -26.356,
+        "halts": 0
+      },
+      "out_of_sample": {
+        "trades": 923,
+        "profit_factor": 1.001,
+        "sharpe": 0.11,
+        "max_dd": 46.929,
+        "ret_pct": 0.49,
+        "cagr": 0.126,
+        "win_rate": 39.653,
+        "avg_trade_usd": 0.531,
+        "halts": 0
+      },
+      "out_of_sample_costs_x2": {
+        "trades": 923,
+        "profit_factor": 0.894,
+        "sharpe": -0.415,
+        "max_dd": 57.088,
+        "ret_pct": -35.4,
+        "cagr": -10.666,
+        "win_rate": 38.678,
+        "avg_trade_usd": -38.353,
+        "halts": 0
+      },
+      "criteria": {
+        "profit_factor": false,
+        "sharpe": false,
+        "max_dd": false,
+        "trades": true
+      },
+      "valid": false,
+      "oos_pnl_by_year": {
+        "2023": {
+          "trades": 243,
+          "pnl": -33047.0
+        },
+        "2024": {
+          "trades": 246,
+          "pnl": -2720.0
+        },
+        "2025": {
+          "trades": 228,
+          "pnl": 5520.0
+        },
+        "2026": {
+          "trades": 206,
+          "pnl": 30737.0
+        }
+      },
+      "grid_size": 108,
+      "grid_pf_gt_1": 0
+    },
+    "trend_impulse": {
+      "params": {
+        "ema_n": 50,
+        "impulse": 1.2,
+        "sl_atr": 1.5,
+        "rr": 3.0
+      },
+      "in_sample": {
+        "trades": 1027,
+        "profit_factor": 0.951,
+        "sharpe": -0.139,
+        "max_dd": 36.993,
+        "ret_pct": -20.697,
+        "cagr": -2.534,
+        "win_rate": 41.87,
+        "avg_trade_usd": -20.153,
+        "halts": 0
+      },
+      "out_of_sample": {
+        "trades": 474,
+        "profit_factor": 1.075,
+        "sharpe": 0.376,
+        "max_dd": 19.002,
+        "ret_pct": 16.926,
+        "cagr": 4.119,
+        "win_rate": 42.616,
+        "avg_trade_usd": 35.71,
+        "halts": 0
+      },
+      "out_of_sample_costs_x2": {
+        "trades": 474,
+        "profit_factor": 0.975,
+        "sharpe": -0.046,
+        "max_dd": 29.692,
+        "ret_pct": -5.205,
+        "cagr": -1.37,
+        "win_rate": 41.772,
+        "avg_trade_usd": -10.98,
+        "halts": 0
+      },
+      "criteria": {
+        "profit_factor": false,
+        "sharpe": false,
+        "max_dd": false,
+        "trades": true
+      },
+      "valid": false,
+      "oos_pnl_by_year": {
+        "2023": {
+          "trades": 143,
+          "pnl": 11118.0
+        },
+        "2024": {
+          "trades": 128,
+          "pnl": -4747.0
+        },
+        "2025": {
+          "trades": 110,
+          "pnl": 2725.0
+        },
+        "2026": {
+          "trades": 93,
+          "pnl": 7829.0
+        }
+      },
+      "grid_size": 108,
+      "grid_pf_gt_1": 0
+    }
+  }
+}

@@ -1,0 +1,6 @@
+pandas>=2.2
+numpy>=1.26
+backtesting>=0.6.4
+pyarrow>=15
+# solo per esecuzione live, solo Windows:
+# MetaTrader5>=5.0.45
